@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Ebb Mask + Oil Slick Back Creator Brief</title>
+<style>
+@font-face{font-family:"Ebb Head";src:url(times.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Ebb Sub";src:url(sohne-kraftig.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Ebb Text";src:url(sohne-buch.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#15191c;--soft:#58636c;--line:#e3e8ec;--blue:#29acd8;--deep:#0b4f80;--pale:#eaf6fb;--lime:#d8ec2c;--limePale:#f5fadb;--noInk:#b23a22;
+--xl:clamp(32px,4vw,44px);--m:22px;--sub:18px;--s:16px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:#fff;color:var(--ink);font:var(--s)/1.55 "Ebb Text","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,b{font-family:"Ebb Sub","Helvetica Neue",Arial,sans-serif;font-weight:400}
+h2,h3,dt,.vid .wt{font-family:"Ebb Head","Times New Roman",serif;font-weight:700;font-synthesis:weight;letter-spacing:.005em}
+h1{font-size:var(--xl);line-height:1.05;letter-spacing:-.02em;margin:0;white-space:nowrap}
+h2{font-size:var(--xl);line-height:1.02;margin:0 0 22px}
+h3{font-size:var(--m);line-height:1.15;margin:0 0 8px}
+dt{font-size:var(--sub);line-height:1.2}
+p{margin:0 0 10px}
+a{color:inherit}
+ul{margin:0;padding:0;list-style:none}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(5vw,16px)}
+section{padding-block:clamp(40px,5vw,60px)}
+
+header{background:var(--deep);color:#fff}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);min-height:34vh}
+.htext{padding:22px 24px 24px max(5vw,16px);align-self:center}
+.logo{display:block;width:72px;height:auto;margin-bottom:12px}
+h1{font-size:clamp(30px,3.7vw,46px);line-height:1.06;font-weight:700;font-synthesis:weight;letter-spacing:-.025em}
+.sub{margin:10px 0 14px;font:16px/1.4 "Ebb Sub",sans-serif;color:var(--lime)}
+.sub i{font-family:"Ebb Sub",sans-serif;font-style:italic}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:6px 14px;border-radius:999px;background:#faf8f0;border:1.5px solid var(--lime);color:var(--ink);text-decoration:none;font:16px/1.2 "Ebb Sub",sans-serif}
+.links svg{width:18px;height:18px;flex:none}
+.links a:hover,.links a:focus-visible{background:#fff;outline:none;box-shadow:0 0 0 2px var(--lime)}
+.square{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px;max-width:520px}
+.box{display:flex;align-items:center;min-height:52px;justify-content:center;gap:6px;padding:12px 14px;border-radius:8px;background:#fff;color:var(--deep);text-align:center;text-wrap:balance;font:16px/1.25 "Ebb Sub",sans-serif}
+.box:nth-child(1),.box:nth-child(4){background:var(--blue);color:#fff}
+.himg{position:relative;overflow:hidden;margin-left:24px}
+.himg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 55%}
+.himg::before{content:"";position:absolute;inset:0 auto 0 0;width:60px;z-index:1;background:linear-gradient(90deg,var(--deep),rgba(11,79,128,0))}
+
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:2px;overflow-x:auto}
+nav a{flex:none;text-decoration:none;padding:12px;min-height:44px;display:flex;align-items:center;color:var(--soft)}
+nav a.active,nav a.active:hover{background:var(--deep);color:#fff;border-radius:999px;box-shadow:none}
+nav a:hover,nav a:focus-visible{color:var(--ink);outline:none;box-shadow:inset 0 -2px 0 var(--blue)}
+
+.desc{max-width:62ch}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 26px}
+.pill{border:1px solid #bfe3f2;background:var(--pale);color:var(--deep);border-radius:999px;padding:5px 13px}
+.facts>div{display:grid;grid-template-columns:12em 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+.facts dt{margin:0;line-height:1.55}
+.facts>div:last-child{border-bottom:1px solid var(--line)}
+.facts dd{margin:0}
+.prods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:4px}
+.prods.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px}
+.prod{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;transition:border-color .2s}
+.prod:hover,.prod:focus-visible{border-color:var(--blue);outline:none}
+.prod div{text-decoration:underline;text-decoration-color:transparent}
+.prod:hover div{text-decoration-color:currentColor}
+.prod img{width:100%;aspect-ratio:1/1.05;object-fit:contain;display:block}
+.prod div{padding:8px 12px 12px;line-height:1.35}
+.prod span{display:block;color:var(--soft);font-variant-numeric:tabular-nums}
+.prod .pn{color:var(--ink)}
+
+.band-pale{background:var(--limePale)}
+.band-dark{background:var(--deep);color:#fff}
+.band-dark h2{color:#fff}
+.dd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.col{border-radius:14px;padding:18px 20px;background:#fff;color:var(--ink)}
+.col.yes{background:#eef8d8}
+.col.no{background:#fde9e5}
+.col.yes h3{color:#4a6b0a}
+.col.no h3{color:var(--noInk)}
+.col li{position:relative;padding:8px 0 8px 26px;border-bottom:1px solid rgba(0,0,0,.07)}
+.col li:last-child{border:0}
+.col li::before{position:absolute;left:0;top:8px;font-family:"Ebb Sub",sans-serif}
+.yes li::before{content:"✓";color:#5a7d0f}
+.no li::before{content:"✕";color:var(--noInk)}
+
+#videos{padding-top:0}
+.hbar{background:var(--deep);margin-bottom:28px}
+.hbar h2{color:#fff;margin:0;padding:18px 0}
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.frame{aspect-ratio:9/16;border-radius:12px;background:var(--pale);border:1.5px dashed #9dd5ea;display:grid;place-items:center;text-align:center;color:#3f8fae;padding:12px;margin-bottom:12px;overflow:hidden}
+.frame video{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
+.frame svg{width:34px;height:34px;display:block;margin:0 auto 6px}
+.vid .wt{font-size:var(--s);color:var(--blue);margin-bottom:2px}
+.vid p{color:var(--soft)}
+.reject{margin-top:18px;background:#fdf0ee;border-radius:12px;padding:12px 16px}
+.reject b{color:var(--noInk)}
+.e a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.reject a{color:var(--noInk);font-family:"Ebb Sub",sans-serif}
+
+#points h2{color:var(--ink)}
+#points h2{margin-bottom:10px}
+.tp-intro{margin:0 0 16px}
+.tp li{display:grid;grid-template-columns:30px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.08);max-width:760px}
+.tp li:last-child{border:0}
+.tp b{color:var(--blue)}
+
+#keywords h2{color:var(--ink)}
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid #d9e6a6;background:#fff;color:var(--ink);cursor:pointer;position:relative}
+.chip:hover,.chip:focus-visible{border-color:var(--blue);outline:none;background:var(--pale)}
+.btn{font:var(--s) "Ebb Sub",sans-serif;min-height:40px;padding:8px 16px;border-radius:999px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.soft{color:var(--soft)}
+
+.check{display:grid;gap:8px;max-width:760px}
+.check label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:#fff}
+.check input{width:20px;height:20px;accent-color:var(--blue);flex:none;margin:2px 0 0}
+.check b.handle{color:#d42a20}
+.check input:checked+span{color:var(--soft);text-decoration:line-through}
+.prog{display:flex;align-items:center;gap:12px;margin-top:14px;max-width:760px;color:var(--soft)}
+.bar{flex:1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+
+/* edit mode */
+.ebar{position:fixed;right:16px;bottom:16px;z-index:20;display:none;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.15)}
+.ebar.on{display:flex}
+.ebar button{font:15px "Ebb Sub",sans-serif;min-height:40px;padding:8px 16px;border-radius:999px;border:0;cursor:pointer;background:var(--ink);color:#fff}
+.ebar button.alt{background:#eef1f3;color:var(--ink)}
+.ebar button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+body.editing .e b{font-weight:700;font-synthesis:none}
+.ebar span{font-size:14px;color:var(--soft);padding:0 6px}
+.ebar [hidden]{display:none}
+body.editing .e{outline:1.5px dashed rgba(41,172,216,.7);outline-offset:2px;border-radius:3px;cursor:text;min-width:1em}
+body.editing .e:focus{outline:2px solid var(--blue);background:rgba(41,172,216,.08)}
+body.editing .band-dark .e,body.editing header .e{outline-color:rgba(216,236,44,.8)}
+body.editing .e:empty{display:inline-block;min-width:4em;min-height:1.3em}
+body.editing .e:empty::before{content:"Type here";color:#9aa7b0;pointer-events:none}
+.ctl-drag{position:absolute;top:-9px;left:-9px;z-index:3;width:24px;height:24px;border-radius:50%;border:0;background:var(--deep);color:#fff;font:13px/24px sans-serif;cursor:grab;padding:0;touch-action:none}
+.dragging{opacity:.55;outline:2px dashed var(--blue)!important}
+body.editing .chip{cursor:text}
+.ctl-x{position:absolute;top:-9px;right:-9px;z-index:3;width:24px;height:24px;border-radius:50%;border:0;background:var(--noInk);color:#fff;font:14px/24px sans-serif;cursor:pointer;padding:0}
+.ctl-add{display:inline-flex;align-items:center;margin-top:10px;min-height:36px;padding:6px 14px;border-radius:999px;border:1.5px dashed var(--blue);background:#fff;color:var(--deep);font:15px "Ebb Sub",sans-serif;cursor:pointer}
+body.editing [data-list]>*{position:relative}
+.vctl{display:none;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+body.editing .vctl{display:flex}
+.vctl label,.vctl button{font:14px "Ebb Sub",sans-serif;min-height:36px;padding:6px 12px;border-radius:999px;border:0;background:var(--deep);color:#fff;cursor:pointer;display:inline-flex;align-items:center}
+.vctl button{background:#eef1f3;color:var(--ink)}
+.vctl [hidden]{display:none}
+.vctl input{position:absolute;width:1px;height:1px;opacity:0}
+.frame{position:relative}
+.frame .vctl{position:absolute;left:8px;right:8px;bottom:8px}
+.cover{position:absolute;inset:0;display:block;overflow:hidden;border-radius:10px;color:var(--ink);text-decoration:none}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover .pb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.cover .pb svg{width:22px;height:22px;margin:0 0 0 3px}
+.cover .tag{position:absolute;left:8px;right:8px;bottom:8px;background:#fff;border-radius:999px;padding:4px 10px;font:13px/1.3 "Ebb Sub",sans-serif;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frame .vctl{z-index:2}
+.kick{margin:0 0 6px;font:18px/1.2 "Ebb Sub",sans-serif;color:#fff}
+.frame:has(video),.frame:has(.cover){border:0;padding:0;background:var(--deep)}
+.frame:has(video) video{border-radius:12px}
+.cover{border-radius:12px}
+.src{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;font:15px/1.3 "Ebb Sub",sans-serif;color:var(--deep);text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.src svg{width:14px;height:14px;flex:none}
+.src:hover,.src:focus-visible{text-decoration:underline;outline:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}.himg{grid-row:1;height:240px;margin:0}.himg::before{display:none}.htext{padding-right:max(5vw,16px)}}
+@media(max-width:860px){.prods,.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.dd{grid-template-columns:minmax(0,1fr)}.facts>div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:420px){h1{white-space:normal}.box{white-space:normal}}
+@media print{
+@page{size:letter;margin:10mm}
+*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+html,body{background:#fff}
+nav,.ebar,.toast,.vctl,.ctl,#copyAll,.prog{display:none!important}
+section{padding-block:22px}
+.hgrid{min-height:0;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.himg{height:auto;min-height:300px;margin-left:16px}
+.himg::before{display:none}
+.wrap{max-width:none}
+.prod,.vid,.col,.check label,.tp li,.facts>div,.reject,.box,.hbar{break-inside:avoid;page-break-inside:avoid}
+h2,h3,dt{break-after:avoid;page-break-after:avoid}
+.prods,.vids{grid-template-columns:repeat(4,minmax(0,1fr))}
+.prods.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.frame{aspect-ratio:auto;height:190px}
+a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="hgrid">
+<div class="htext">
+<img alt="Ebb Ocean Club" class="logo" src="logo-white.png"/>
+<p class="kick e" data-k="kicker">Creator Content Brief</p>
+<h1 class="e" data-k="title">Hair Mask + Barrier Hair Oil<br/>Slick Back</h1>
+<p class="sub e" data-k="subtitle">Follow below guidelines to make videos that <i>feel real</i> and <i>sell</i>.</p>
+<div class="links">
+<a href="https://ebboceanclub.com/"><span aria-hidden="true">🔗</span><span class="e" data-k="link.web">ebboceanclub.com</span></a>
+<a href="https://www.tiktok.com/@ebboceanclub"><svg aria-hidden="true" viewBox="0 0 24 24"><g transform="translate(-.8 -.8)"><path d="M16.6 3c.4 2.3 1.9 3.8 4.1 4v3.1c-1.5 0-2.9-.4-4.1-1.2v6.2A6 6 0 1 1 10.6 9v3.2a2.9 2.9 0 1 0 2.9 2.9V3h3.1z" fill="#25F4EE"></path></g><g transform="translate(.8 .8)"><path d="M16.6 3c.4 2.3 1.9 3.8 4.1 4v3.1c-1.5 0-2.9-.4-4.1-1.2v6.2A6 6 0 1 1 10.6 9v3.2a2.9 2.9 0 1 0 2.9 2.9V3h3.1z" fill="#FE2C55"></path></g><path d="M16.6 3c.4 2.3 1.9 3.8 4.1 4v3.1c-1.5 0-2.9-.4-4.1-1.2v6.2A6 6 0 1 1 10.6 9v3.2a2.9 2.9 0 1 0 2.9 2.9V3h3.1z" fill="#000"></path></svg><span class="e" data-k="link.tt">@ebboceanclub</span></a>
+<a href="https://www.instagram.com/ebboceanclub/"><svg aria-hidden="true" viewBox="0 0 24 24"><defs><radialGradient cx="30%" cy="107%" id="ig" r="150%"><stop offset="0" stop-color="#fdf497"></stop><stop offset=".05" stop-color="#fdf497"></stop><stop offset=".45" stop-color="#fd5949"></stop><stop offset=".6" stop-color="#d6249f"></stop><stop offset=".9" stop-color="#285AEB"></stop></radialGradient></defs><rect fill="url(#ig)" height="21" rx="6" width="21" x="1.5" y="1.5"></rect><rect fill="none" height="13" rx="4" stroke="#fff" stroke-width="1.8" width="13" x="5.5" y="5.5"></rect><circle cx="12" cy="12" fill="none" r="3.2" stroke="#fff" stroke-width="1.8"></circle><circle cx="16.1" cy="7.9" fill="#fff" r="1"></circle></svg><span class="e" data-k="link.ig">@ebboceanclub</span></a>
+</div>
+<div class="square">
+<div class="box e" data-k="box.0">🎁 FREE Product</div><div class="box e" data-k="box.1">💰 15% Commission</div><div class="box e" data-k="box.2">📱 Post on Instagram + TikTok</div><div class="box e" data-k="box.3">✅ Usage Rights Required</div>
+</div>
+</div>
+<div class="himg"><img alt="Model resting on a pool edge next to an Ebb bottle" src="hero-pool.jpg"/></div>
+</div>
+</header>
+<nav aria-label="Sections"><div class="wrap">
+<a href="#about">What is Ebb?</a><a href="#points">Talking Points</a><a href="#videos">Video Examples</a><a href="#dos">Dos / Don'ts</a><a href="#keywords">Keywords</a><a href="#checklist">Checklist</a>
+</div></nav>
+<main>
+<section class="band-pale" id="about"><div class="wrap">
+<h2 class="e" data-k="h.about">What is Ebb Ocean Club?</h2>
+<p class="desc e" data-k="about.desc"><b>This campaign is all about the slick back.</b> The <b>Repair Hair Mask</b> works in 10 minutes for <b>smooth, shiny, soft</b> hair, and the <b>Hair Barrier Repair Oil</b> locks in hydration and protects from styling tools and daily UV sun damage. Mask in the shower, a drop of oil to finish, then slick it back. Both are Ebb barrier care, made with seaweed, sea moss and kelp.</p>
+<div class="pills" data-list="pills"><span class="pill"><span class="e">Mask works in 10 minutes</span></span><span class="pill"><span class="e">Smooth, shiny, soft</span></span><span class="pill"><span class="e">Lightweight oil</span></span><span class="pill"><span class="e">Locks in hydration</span></span><span class="pill"><span class="e">Silicone free</span></span><span class="pill"><span class="e">Safe for all hair types</span></span><span class="pill"><span class="e">At Sephora + ebboceanclub.com</span></span></div>
+<dl class="facts">
+<div><dt class="e" data-k="dt.cat">🔵 Category</dt><dd class="e" data-k="dd.cat">Hair Care: hair mask + hair oil for slick backs</dd></div>
+<div><dt class="e" data-k="dt.aud">🎯 Target Audience</dt><dd class="e" data-k="dd.aud">Women, ages 18 to 35 who live in slick backs, sleek buns and ponytails, with frizzy, dry or flyaway-prone hair. <br/>Gym, office, beach and pool days.</dd></div>
+<div><dt class="e" data-k="dt.best">🏆 Featured Products</dt><dd><div class="prods two"><a class="prod" href="https://ebboceanclub.com/products/repair-mask"><img alt="" loading="lazy" src="mask.jpg"/><div><span class="e pn" data-k="prod.0.name">Instant Slip &amp; Shine Repair Hair Mask</span><span class="e" data-k="prod.0.price">$26</span></div></a><a class="prod" href="https://ebboceanclub.com/products/hair-barrier-hydrating-oil"><img alt="" loading="lazy" src="oil.jpg"/><div><span class="e pn" data-k="prod.1.name">Hair Barrier Repair Hair Oil</span><span class="e" data-k="prod.1.price">$29</span></div></a></div></dd></div>
+<div><dt class="e" data-k="dt.comp">⚔️ Competitors</dt><dd class="e" data-k="dd.comp">Glimmr, Sun Bum, Briogeo, OUAI, K18, Olaplex</dd></div>
+</dl>
+</div></section>
+<section id="points"><div class="wrap">
+<h2 class="e" data-k="h.points">💬 Talking Points</h2>
+<p class="soft e tp-intro" data-k="points.intro">Choose 2-3. Tie it to your story.</p>
+<ul class="tp" data-list="points"><li><span class="e">🪮</span><span class="e"><b>A sleek slick back starts in the shower.</b> 10 minutes with the Repair Hair Mask for smooth, shiny, soft hair.</span></li><li><span class="e">💧</span><span class="e"><b>Finish with a drop of Hair Oil.</b> It locks in hydration and protects from styling tools and daily UV sun damage.</span></li><li><span class="e">✨</span><span class="e"><b>Smooth, shiny, soft.</b> Tackle frizz and flyaways along your hairline and part.</span></li><li><span class="e">🛡️</span><span class="e"><b>Your hair has a barrier, just like your skin.</b> The mask and oil are made to care for it, with seaweed, sea moss and kelp.</span></li><li><span class="e">⭐</span><span class="e"><b>Lightweight and silicone-free.</b> Won't weigh down fine hair.</span></li><li><span class="e">🛍️</span><span class="e"><b>Get it at ebboceanclub.com or Sephora.</b> The mask and the oil are each under $30.</span></li></ul>
+</div></section>
+<section id="videos"><div class="hbar"><div class="wrap"><h2 class="e" data-k="h.videos">🎬 Video Examples</h2></div></div><div class="wrap">
+<div class="vids"><div class="vid"><div class="frame" data-v="0"><a class="cover" href="https://www.tiktok.com/@madisonharris888/video/7700618074877201686" rel="noopener" target="_blank"><img alt="Example video by @madisonharris888" loading="lazy" src="cover-0.jpg"/><span class="pb"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#0b4f80"/></svg></span></a></div><a class="src" href="https://www.tiktok.com/@madisonharris888/video/7700618074877201686" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16.6 3c.4 2.3 1.9 3.8 4.1 4v3.1c-1.5 0-2.9-.4-4.1-1.2v6.2A6 6 0 1 1 10.6 9v3.2a2.9 2.9 0 1 0 2.9 2.9V3h3.1z" fill="#000"></path></svg>@madisonharris888 ↗</a><h3 class="e" data-k="vid.0.title">Testimonial</h3><div class="wt e" data-k="vid.0.label">What to do</div><p class="e" data-k="vid.0.desc">Talk to camera about your slick back struggle: frizz at the part, flyaways that won't lie flat. Then show your sleek result.</p></div><div class="vid"><div class="frame" data-v="1"><div class="ph"><a class="cover" href="https://www.tiktok.com/@categk/video/7700744703985274119" rel="noopener" target="_blank"><img alt="Example video by @categk" loading="lazy" src="cover-1.jpg"/><span class="pb"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#0b4f80"/></svg></span></a></div><div class="vctl"><label>Upload video<input accept="video/mp4,video/webm,video/quicktime" data-up="1" type="file"/></label><button data-rm="1" type="button">Remove</button></div></div><a class="src" href="https://www.tiktok.com/@categk/video/7700744703985274119" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16.6 3c.4 2.3 1.9 3.8 4.1 4v3.1c-1.5 0-2.9-.4-4.1-1.2v6.2A6 6 0 1 1 10.6 9v3.2a2.9 2.9 0 1 0 2.9 2.9V3h3.1z" fill="#000"></path></svg>@categk ↗</a><h3 class="e" data-k="vid.1.title">Product Explainer</h3><div class="wt e" data-k="vid.1.label">What to do</div><p class="e" data-k="vid.1.desc">Walk through your slick back routine product by product: mask in the shower, oil to finish. Say why each one is in there.</p></div><div class="vid"><div class="frame" data-v="2"><div class="ph"><a class="cover" href="https://www.tiktok.com/@arletteart/video/7708860199985057045" rel="noopener" target="_blank"><img alt="Example video by @arletteart" loading="lazy" src="cover-2.jpg"/><span class="pb"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#0b4f80"/></svg></span></a></div><div class="vctl"><label>Upload video<input accept="video/mp4,video/webm,video/quicktime" data-up="2" type="file"/></label><button data-rm="2" type="button">Remove</button></div></div><a class="src" href="https://www.tiktok.com/@arletteart/video/7708860199985057045" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16.6 3c.4 2.3 1.9 3.8 4.1 4v3.1c-1.5 0-2.9-.4-4.1-1.2v6.2A6 6 0 1 1 10.6 9v3.2a2.9 2.9 0 1 0 2.9 2.9V3h3.1z" fill="#000"></path></svg>@arletteart ↗</a><h3 class="e" data-k="vid.2.title">Product Demo</h3><div class="wt e" data-k="vid.2.label">What to do</div><p class="e" data-k="vid.2.desc">Work the mask or a drop of oil through your hair, then brush it back in one take. Zoom in on the shine.</p></div><div class="vid"><div class="frame" data-v="3"><div class="ph"><a class="cover" href="https://www.tiktok.com/@emmamyattsmithxo/video/7614822678175698198" rel="noopener" target="_blank"><img alt="Example video by @emmamyattsmithxo" loading="lazy" src="cover-3.jpg"/><span class="pb"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#0b4f80"/></svg></span></a></div><div class="vctl"><label>Upload video<input accept="video/mp4,video/webm,video/quicktime" data-up="3" type="file"/></label><button data-rm="3" type="button">Remove</button></div></div><a class="src" href="https://www.tiktok.com/@emmamyattsmithxo/video/7614822678175698198" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16.6 3c.4 2.3 1.9 3.8 4.1 4v3.1c-1.5 0-2.9-.4-4.1-1.2v6.2A6 6 0 1 1 10.6 9v3.2a2.9 2.9 0 1 0 2.9 2.9V3h3.1z" fill="#000"></path></svg>@emmamyattsmithxo ↗</a><h3 class="e" data-k="vid.3.title">Before / After</h3><div class="wt e" data-k="vid.3.label">What to do</div><p class="e" data-k="vid.3.desc">Hair down and frizzy first, then your sleek slick back with the mask and oil. Same angle, same light. The change sells it.</p></div></div>
+<div class="reject e" data-k="reject"><b>🚫 Not accepted:</b> faceless videos, product-only shots with no real use, flash-sale angles. (Like <a href="https://www.tiktok.com/@ludnaeuropa/video/7711860366464142614" rel="noopener" target="_blank">this</a> or <a href="https://www.tiktok.com/@miz_finds/video/7711860451650391327" rel="noopener" target="_blank">this</a>)</div>
+</div></section>
+<section class="band-dark" id="dos"><div class="wrap">
+<h2 class="e" data-k="h.dos">✅ Dos / Don'ts</h2>
+<div class="dd">
+<div class="col yes"><h3 class="e" data-k="h.yes">✅ REQUIRED</h3><ul data-list="dos"><li><span class="e">Show <b>visual proof. Before / After. </b>Show flyaways smoothed down, shine along your part, your slick back from the side.</span></li><li><span class="e">Use <b>product up close</b>. Show texture. Not just packaging. <b>Flip the video</b> so words or logos are not backwards.</span></li><li><span class="e"><b>Open with the problem</b>: flyaways, frizz at the hairline, a slick back that won't lie flat.</span></li><li><span class="e"><b>Share your hair story</b>: hair type, how frizz shows up when you slick it back, routine.</span></li><li><span class="e">Add <b>subtitles</b>. Most people watch on mute. Use simple native fonts. Keep it centered.</span></li><li><span class="e">Use <b>text overlays, zooms, sound fx</b> in hook.</span></li><li><span class="e">Film in <b>natural light</b>. Hair clearly visible.</span></li><li><span class="e"><b>Clear CTAs. </b>Reiterate problem/solution or selling point.</span></li><li><span class="e">Say where to buy it: <b>ebboceanclub.com or Sephora</b>.</span></li><li><span class="e">Keep videos <b>20 to 50 seconds</b>.</span></li></ul></div>
+<div class="col no"><h3 class="e" data-k="h.no">❌ DON'Ts</h3><ul data-list="donts"><li><span class="e">Over-explain the science. Show, don't tell.</span></li><li><span class="e">Stage the product like an ad.</span></li><li><span class="e">Sound scripted or sales-y.</span></li><li><span class="e">Make medical or guaranteed claims ("regrows hair").</span></li><li><span class="e">Call it sunscreen or say it has SPF.</span></li><li><span class="e">Bash competitors by name.</span></li><li><span class="e">Promise results like hair growth, scalp fixes or frizz gone forever.</span></li></ul></div>
+</div>
+</div></section>
+<section id="keywords"><div class="wrap">
+<h2 class="e" data-k="h.kw">#️⃣ Keywords</h2>
+<p class="soft e" data-k="kw.intro">Try weaving 2-3 in your video and captions. Tap to copy.</p>
+<div class="kw" data-list="kw"><span class="chip" role="button" tabindex="0"><span class="e">slick back</span></span><span class="chip" role="button" tabindex="0"><span class="e">slick back bun</span></span><span class="chip" role="button" tabindex="0"><span class="e">sleek bun</span></span><span class="chip" role="button" tabindex="0"><span class="e">sleek ponytail</span></span><span class="chip" role="button" tabindex="0"><span class="e">slicked back hair</span></span><span class="chip" role="button" tabindex="0"><span class="e">healthy slick back</span></span><span class="chip" role="button" tabindex="0"><span class="e">hair mask</span></span><span class="chip" role="button" tabindex="0"><span class="e">hair oil</span></span><span class="chip" role="button" tabindex="0"><span class="e">hair mask slick back</span></span><span class="chip" role="button" tabindex="0"><span class="e">frizzy hair</span></span><span class="chip" role="button" tabindex="0"><span class="e">flyaways</span></span><span class="chip" role="button" tabindex="0"><span class="e">sephora hair care</span></span></div>
+<button class="btn" id="copyAll" type="button">Copy all</button>
+</div></section>
+<section class="band-pale" id="checklist"><div class="wrap">
+<h2 class="e" data-k="h.check">☑️ Checklist Before You Post</h2>
+<div class="check" data-list="checks"><label><input type="checkbox"/><span class="e"><b>Subtitles/captions.</b> Position in center or upper or lower third.</span></label><label><input type="checkbox"/><span class="e"><b>Hook text.</b> Add text, emojis overlay in first 3sec. Max. 1-2 lines.</span></label><label><input type="checkbox"/><span class="e"><b>CTA.</b> Is it clear where to get the product? Say <b>ebboceanclub.com or Sephora</b>.</span></label><label><input type="checkbox"/><span class="e"><b>Be relatable.</b> Speak to target audience. Do you sound natural, authentic?</span></label><label><input type="checkbox"/><span class="e"><b>Tag brand</b> on IG: <b>@ebboceanclub</b> // TikTok: <b>@ebboceanclub</b> in all posts.</span></label><label><input type="checkbox"/><span class="e"><b>Ask question in captions (or a pinned comment)</b> to drive engagement.</span></label></div>
+<div class="prog"><div class="bar"><i id="bar"></i></div><span id="progTxt"></span></div>
+</div></section>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
+const toast=$("#toast");let tt;
+const say=m=>{toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),1800)};
+const copy=t=>{try{navigator.clipboard.writeText(t).then(()=>say("Copied"),()=>say("Couldn't copy. Select the text instead."))}catch(e){say("Couldn't copy. Select the text instead.")}};
+let editing=false;
+
+// Allow only bold, italic and line breaks in saved text.
+const clean=html=>{
+  const t=document.createElement("template");t.innerHTML=String(html||"");
+  const walk=n=>{let o="";for(const c of n.childNodes){
+    if(c.nodeType===3){o+=c.textContent.replace(/[&<>]/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[x]));continue}
+    if(c.nodeType!==1||c.classList.contains("ctl"))continue;const tg=c.tagName;
+    if(tg==="BR"){o+="<br>";continue}
+    const inner=walk(c);
+    if(tg==="B"||tg==="STRONG")o+=inner?"<b>"+inner+"</b>":"";
+    else if(tg==="I"||tg==="EM")o+=inner?"<i>"+inner+"</i>":"";
+    else if(tg==="DIV"||tg==="P")o+=(o?"<br>":"")+inner;
+    else if(tg==="A"&&/^https:\/\/[^\s"'<>]+$/.test(c.getAttribute("href")||""))o+=inner?'<a href="'+c.getAttribute("href").replace(/&/g,"&amp;")+'" target="_blank" rel="noopener">'+inner+"</a>":"";
+    else o+=inner}return o};
+  return walk(t.content).replace(/(<br>)+$/,"")};
+
+// Templates for list items, captured before anything changes.
+const eds=it=>it.matches(".e")?[it]:$$(".e",it);
+const tpl={};
+$$("[data-list]").forEach(l=>{tpl[l.dataset.list]=l.firstElementChild.cloneNode(true)});
+
+const serialize=()=>{
+  const f={},l={};
+  $$("[data-k]").forEach(el=>{f[el.dataset.k]=clean(el.innerHTML)});
+  $$("[data-list]").forEach(el=>{l[el.dataset.list]=[...el.children].filter(c=>!c.classList.contains("ctl")).map(it=>eds(it).map(e=>clean(e.innerHTML))).filter(a=>a.length&&a.some(x=>x.trim()))});
+  return {f,l}};
+
+const applyText=st=>{
+  if(!st)return;
+  const f=st.f||{},l=st.l||{};
+  $$("[data-k]").forEach(el=>{if(typeof f[el.dataset.k]==="string")el.innerHTML=clean(f[el.dataset.k])});
+  $$("[data-list]").forEach(el=>{const a=l[el.dataset.list];if(!Array.isArray(a))return;
+    el.replaceChildren(...a.map(vals=>{const it=tpl[el.dataset.list].cloneNode(true);eds(it).forEach((e,i)=>{e.innerHTML=clean(Array.isArray(vals)?vals[i]:"")});return it}))});
+  wireChecks()};
+
+let videos={};
+const renderVideos=()=>{
+  $$(".frame").forEach(fr=>{const i=fr.dataset.v,id=videos[i];
+    let v=$("video",fr),ph=$(".ph",fr);
+    if(id&&/^[A-Za-z0-9_.:-]+$/.test(id)){
+      if(!v||v.dataset.id!==id){v&&v.remove();v=document.createElement("video");v.controls=true;v.playsInline=true;v.preload="metadata";v.src="/_blob/"+id;v.dataset.id=id;fr.prepend(v)}
+      ph.hidden=true}
+    else{v&&v.remove();ph.hidden=false}
+    const rm=$("[data-rm]",fr);if(rm)rm.hidden=!id})};
+
+// Checklist (each viewer's ticks stay in their own browser).
+let saved=[];try{saved=JSON.parse(localStorage.getItem("ebbSlickChecks")||"[]")}catch(e){}
+function wireChecks(){
+  $$(".check b").forEach(b=>b.classList.toggle("handle",/^@\w/.test(b.textContent.trim())));
+  const ins=$$(".check input");ins.forEach((x,i)=>{x.id="c"+i;x.checked=saved.includes(i);x.parentElement.htmlFor="c"+i});upd()}
+function upd(){const ins=$$(".check input");const on=ins.map((x,i)=>x.checked?i:-1).filter(i=>i>=0);
+  $("#bar").style.width=(ins.length?on.length/ins.length*100:0)+"%";
+  $("#progTxt").textContent=ins.length&&on.length===ins.length?"Ready to post":`${on.length} of ${ins.length}`;
+  if(!editing){saved=on;try{localStorage.setItem("ebbSlickChecks",JSON.stringify(on))}catch(e){}}}
+document.addEventListener("change",e=>{if(e.target.matches(".check input"))upd()});
+
+// Keyword copy.
+document.addEventListener("click",e=>{
+  if(editing){
+    if(e.target.closest("a")&&!e.target.closest(".ctl"))e.preventDefault();
+    if(e.target.closest(".check label")&&!e.target.closest(".ctl"))e.preventDefault();
+    return}
+  const c=e.target.closest(".chip");if(c)copy(c.textContent.trim())});
+document.addEventListener("keydown",e=>{if(!editing&&(e.key==="Enter"||e.key===" ")&&e.target.classList.contains("chip")){e.preventDefault();copy(e.target.textContent.trim())}});
+$("#copyAll").addEventListener("click",()=>copy($$(".chip").map(c=>c.textContent.trim()).join(", ")));
+wireChecks();
+// Highlight the menu item for the section in view.
+{const links=$$("nav a"),secs=links.map(a=>document.querySelector(a.getAttribute("href")));
+ const spy=()=>{const y=Math.max((document.querySelector("nav").offsetHeight||50)+40,innerHeight*.35);let cur=-1;
+   secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=y)cur=i});
+   if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)cur=secs.length-1;
+   links.forEach((a,i)=>a.classList.toggle("active",i===cur));
+   const act=links[cur];if(act&&act.parentElement.scrollWidth>act.parentElement.clientWidth)act.scrollIntoView({block:"nearest",inline:"center"})};
+ let raf=0;addEventListener("scroll",()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(spy)},{passive:true});addEventListener("resize",spy);spy()}
+
+
+}
+</script>
+</body>
+</html>
